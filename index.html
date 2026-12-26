@@ -1,371 +1,141 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KoksyMC.pl – Najlepszy Serwer BoxPvP</title>
-    <style>
-        :root {
-            --bg-dark: #090d16;
-            --bg-card: #111827;
-            --primary: #22c55e;
-            --primary-glow: rgba(34, 197, 94, 0.35);
-            --accent: #38bdf8;
-            --gold: #f59e0b;
-            --gold-glow: rgba(245, 158, 11, 0.3);
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KoksyMC.pl – Najlepszy Serwer BoxPvP</title>
+</head>
+<body style="margin:0;background:#090d16;color:#f8fafc;font-family:sans-serif">
+<div id="app"></div>
+<script>
+const css = `
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
+html{scroll-behavior:smooth}
+body{background:#090d16;color:#f8fafc;line-height:1.6}
+.hdr{background:rgba(9,13,22,.9);backdrop-filter:blur(12px);position:sticky;top:0;z-index:100;border-bottom:1px solid rgba(255,255,255,.08)}
+.nav{max-width:1150px;margin:0 auto;padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;align-items:center;gap:.6rem;font-size:1.6rem;font-weight:900;color:#22c55e;text-transform:uppercase}
+.logo span{color:#f8fafc}
+.links{display:flex;gap:2rem;list-style:none}
+.links a{color:#f8fafc;text-decoration:none;font-weight:600}
+.links a:hover{color:#22c55e}
+.hero{text-align:center;padding:6.5rem 2rem 5.5rem;background:radial-gradient(circle at top,#14532d 0%,#090d16 70%)}
+.badge{display:inline-block;background:rgba(34,197,94,.15);border:1px solid #22c55e;color:#22c55e;padding:.35rem 1rem;border-radius:50px;font-weight:700;font-size:.85rem;margin-bottom:1.5rem}
+.hero h1{font-size:3.8rem;font-weight:900;margin-bottom:1rem}
+.hero h1 span{color:#22c55e}
+.hero p{font-size:1.15rem;color:#cbd5e1;max-width:600px;margin:0 auto 2.5rem}
+.ip-box{display:inline-flex;align-items:center;background:#111827;border:2px solid #22c55e;border-radius:14px;padding:.5rem .5rem .5rem 1.8rem;gap:1.2rem;box-shadow:0 0 30px rgba(34,197,94,.3)}
+.ip-txt{font-size:1.4rem;font-weight:800;letter-spacing:1px}
+.btn-c{background:#22c55e;color:#000;border:none;padding:.9rem 1.6rem;font-size:1rem;font-weight:800;border-radius:10px;cursor:pointer}
+.btn-c:hover{background:#16a34a}
+.ver{margin-top:1.2rem;font-size:.95rem;color:#38bdf8;font-weight:600}
+.cnt{max-width:1100px;margin:0 auto;padding:4rem 2rem}
+.ttl{text-align:center;font-size:2.3rem;font-weight:800;margin-bottom:.5rem}
+.sub{text-align:center;color:#94a3b8;margin-bottom:3rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem}
+.crd{background:#111827;border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:2.2rem}
+.crd:hover{border-color:#22c55e}
+.ico{width:56px;height:56px;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.3);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.7rem;margin-bottom:1.2rem}
+.crd h3{font-size:1.3rem;margin-bottom:.6rem}
+.crd p{color:#94a3b8;font-size:.95rem}
+.topup{background:#111827;border:2px solid rgba(245,158,11,.4);border-radius:24px;padding:3rem;max-width:800px;margin:0 auto}
+.psetup{display:flex;align-items:center;justify-content:center;gap:1.2rem;margin-bottom:2.2rem;flex-wrap:wrap}
+.skin{width:58px;height:58px;border-radius:12px;border:2px solid #f59e0b;background:#1e293b}
+.nfield{flex:1;min-width:230px;max-width:340px}
+.nfield label{display:block;font-size:.85rem;color:#f59e0b;font-weight:700;margin-bottom:.4rem;text-transform:uppercase}
+.nfield input{width:100%;padding:.85rem 1.2rem;border-radius:12px;border:2px solid #334155;background:#090d16;color:#fff;font-size:1.1rem;font-weight:700;outline:none}
+.nfield input:focus{border-color:#f59e0b}
+.shdr{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:1rem}
+.amt{font-size:2.8rem;font-weight:900;color:#f59e0b;line-height:1}
+input[type=range]{-webkit-appearance:none;width:100%;height:14px;border-radius:10px;background:#1e293b;outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#f59e0b;cursor:pointer;border:3px solid #fff}
+.ticks{display:flex;justify-content:space-between;margin-top:.7rem;color:#94a3b8;font-size:.85rem;font-weight:700}
+.wbox{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.25);border-radius:16px;padding:1.4rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin:2rem 0}
+.wtot{font-size:1.7rem;font-weight:900;color:#22c55e}
+.btn-p{width:100%;background:linear-gradient(135deg,#f59e0b,#d97706);color:#000;border:none;padding:1.15rem;border-radius:14px;font-size:1.15rem;font-weight:900;text-transform:uppercase;cursor:pointer}
+.rules{background:#111827;padding:2.2rem 3rem;border-radius:20px;border:1px solid rgba(255,255,255,.08)}
+.rules li{margin-bottom:.9rem;color:#94a3b8}
+.rules strong{color:#f8fafc}
+.dc{background:linear-gradient(135deg,#5865F2,#3b45c4);border-radius:22px;padding:3.5rem 2rem;text-align:center}
+.dc h2{font-size:2rem;margin-bottom:.8rem}
+.btn-d{display:inline-block;background:#fff;color:#5865F2;padding:1rem 2.2rem;border-radius:12px;text-decoration:none;font-weight:800;margin-top:1.2rem}
+.ftr{text-align:center;padding:2.5rem;border-top:1px solid rgba(255,255,255,.08);color:#94a3b8;font-size:.9rem}
+@media(max-width:650px){.hero h1{font-size:2.4rem}.links{display:none}.ip-box{flex-direction:column;padding:1rem}}
+`;
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-        }
+const st = document.createElement('style');
+st.textContent = css;
+document.head.appendChild(st);
 
-        html {
-            scroll-behavior: smooth;
-        }
+document.getElementById('app').innerHTML = [
+  '<div class="hdr"><div class="nav">',
+  '<div class="logo">⚔️ Koksy<span>MC.pl</span></div>',
+  '<ul class="links"><li><a href="#tryb">Tryb BoxPvP</a></li><li><a href="#doladowania">Doładowania</a></li><li><a href="#regulamin">Regulamin</a></li><li><a href="#discord">Discord</a></li></ul>',
+  '</div></div>',
 
-        body {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
+  '<div class="hero">',
+  '<div class="badge">⚔️ Sezon I • BoxPvP Wystartował!</div>',
+  '<h1>Zdominuj Arenę <span>KoksyMC.pl</span></h1>',
+  '<p>Najlepszy serwer <b>BoxPvP</b> w Polsce! Wbijaj do kopalni, ulepszaj autorskie sety i pokaż swoją siłę na arenie bez lagów.</p>',
+  '<div class="ip-box"><span class="ip-txt" id="sip">koksymc.pl</span><button class="btn-c" id="bcopy">Skopiuj IP</button></div>',
+  '<div class="ver">Wersja gry: 1.20.x – 1.21.x (Java Edition)</div>',
+  '</div>',
 
-        header {
-            background-color: rgba(9, 13, 22, 0.88);
-            backdrop-filter: blur(12px);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-        }
+  '<div id="tryb" class="cnt">',
+  '<h2 class="ttl">Nasz Tryb: BoxPvP</h2>',
+  '<p class="sub">Dopracowana rozgrywka stworzona specjalnie pod dynamiczne walki PvP.</p>',
+  '<div class="grid">',
+  '<div class="crd"><div class="ico">⛏️</div><h3>Kopalnie Pełne Surowców</h3><p>Od podstawowych stref dla nowych graczy po elitarne kopalnie VIP z błyskawicznym odnawianiem bloków.</p></div>',
+  '<div class="crd"><div class="ico">🛡️</div><h3>Autorskie Sety i Artefakty</h3><p>Wymieniaj zdobyte bloki u osadników na coraz mocniejsze zbroje, miecze, totemy oraz unikalne przedmioty.</p></div>',
+  '<div class="crd"><div class="ico">⚡</div><h3>Stałe 20 TPS i AntyCheat</h3><p>Zero ścinek podczas klep i skuteczna ochrona przed wspomagaczami, żeby liczyły się tylko Twoje umiejętności.</p></div>',
+  '</div></div>',
 
-        nav {
-            max-width: 1150px;
-            margin: 0 auto;
-            padding: 1rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+  '<div id="doladowania" class="cnt">',
+  '<h2 class="ttl">💳 Doładuj Portfel</h2>',
+  '<p class="sub">Wpisz swój nick z gry i wybierz kwotę doładowania suwakiem (od 5 zł do 600 zł).</p>',
+  '<div class="topup">',
+  '<div class="psetup"><img id="pskin" class="skin" src="https://mc-heads.net" alt="Skin"><div class="nfield"><label>Twój nick z Minecrafta</label><input type="text" id="pnick" placeholder="Wpisz swój nick..."></div></div>',
+  '<div class="shdr"><span style="font-weight:700;color:#94a3b8">Kwota doładowania:</span><div class="amt"><span id="pval">50</span> PLN</div></div>',
+  '<input type="range" id="asld" min="5" max="600" step="5" value="50">',
+  '<div class="ticks"><span>5 PLN</span><span>150 PLN</span><span>300 PLN</span><span>450 PLN</span><span>600 PLN</span></div>',
+  '<div class="wbox"><div><div style="font-size:.85rem;color:#94a3b8">Środki w portfelu na serwerze:</div><div class="wtot"><span id="wval">50</span>.00 PLN</div></div><div style="font-weight:600;color:#cbd5e1">⚡ Automatyczna realizacja 24/7</div></div>',
+  '<button class="btn-p" id="bpay">Przejdź do płatności (<span id="bpln">50</span> PLN)</button>',
+  '</div></div>',
 
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-            font-size: 1.6rem;
-            font-weight: 900;
-            color: var(--primary);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
+  '<div id="regulamin" class="cnt">',
+  '<h2 class="ttl">Regulamin BoxPvP</h2>',
+  '<p class="sub">Zasady obowiązujące każdego gracza na serwerze KoksyMC.pl</p>',
+  '<ol class="rules">',
+  '<li><strong>Zakaz cheatów:</strong> Używanie wspomagaczy (KillAura, Reach, X-Ray, Hitboxy) skutkuje natychmiastowym banem.</li>',
+  '<li><strong>Zakaz ucieczki podczas walki (AntiLogout):</strong> Wylogowanie się w trakcie PvP oznacza automatyczną utratę ekwipunku.</li>',
+  '<li><strong>Kultura osobista:</strong> Szanuj innych graczy oraz administrację na czacie.</li>',
+  '<li><strong>Zakaz reklamy i bugowania:</strong> Reklamowanie innych serwerów oraz wykorzystywanie błędów mapy jest surowo zabronione.</li>',
+  '</ol></div>',
 
-        .logo span {
-            color: var(--text-main);
-        }
+  '<div id="discord" class="cnt"><div class="dc">',
+  '<h2>Dołącz na naszego Discorda!</h2>',
+  '<p>Odbierz darmową nagrodę na start, bierz udział w konkursach i śledź aktualizacje BoxPvP.</p>',
+  '<a href="https://discord.com" target="_blank" class="btn-d">Dołącz do serwera Discord</a>',
+  '</div></div>',
 
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
-        }
+  '<div class="ftr"><p>&copy; 2026 KoksyMC.pl – Wszelkie prawa zastrzeżone.</p><p>Serwer nie jest powiązany z firmą Mojang Studios ani Microsoft.</p></div>'
+].join('');
 
-        .nav-links a {
-            color: var(--text-main);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.95rem;
-            transition: color 0.2s;
-        }
+document.getElementById('bcopy').onclick = () => {
+  navigator.clipboard.writeText('koksymc.pl');
+  const b = document.getElementById('bcopy');
+  b.innerText = 'Skopiowano IP!';
+  setTimeout(() => b.innerText = 'Skopiuj IP', 2000);
+};
 
-        .nav-links a:hover {
-            color: var(--primary);
-        }
+let tm;
+document.getElementById('pnick').oninput = (e) => {
+  clearTimeout(tm);
+  tm = setTimeout(() => {
+    const n = e.target.value.trim();
+    document.getElementById('pskin').src = n.length >= 3 ? 'https://mc-heads.net' + encodeURIComponent(n) + '/100' : 'https://mc-heads.net';
+  }, 400);
+};
 
-        .hero {
-            position: relative;
-            text-align: center;
-            padding: 7rem 2rem 6rem 2rem;
-            background: 
-                linear-gradient(to bottom, rgba(9, 13, 22, 0.72), var(--bg-dark)),
-                url('https://unsplash.com') center/cover no-repeat;
-        }
-
-        .hero-badge {
-            display: inline-block;
-            background: rgba(34, 197, 94, 0.15);
-            border: 1px solid var(--primary);
-            color: var(--primary);
-            padding: 0.35rem 1rem;
-            border-radius: 50px;
-            font-weight: 700;
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 1.5rem;
-        }
-
-        .hero h1 {
-            font-size: 4rem;
-            font-weight: 900;
-            margin-bottom: 1rem;
-            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
-            letter-spacing: -1px;
-        }
-
-        .hero h1 span {
-            background: linear-gradient(90deg, #22c55e, #4ade80);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            color: #cbd5e1;
-            max-width: 620px;
-            margin: 0 auto 2.5rem auto;
-        }
-
-        .ip-box {
-            display: inline-flex;
-            align-items: center;
-            background: rgba(17, 24, 39, 0.92);
-            border: 2px solid var(--primary);
-            border-radius: 14px;
-            padding: 0.5rem 0.5rem 0.5rem 1.8rem;
-            gap: 1.2rem;
-            box-shadow: 0 0 35px var(--primary-glow);
-        }
-
-        .ip-text {
-            font-size: 1.4rem;
-            font-weight: 800;
-            letter-spacing: 1.5px;
-        }
-
-        .btn-copy {
-            background: linear-gradient(135deg, #22c55e, #16a34a);
-            color: #000;
-            border: none;
-            padding: 0.9rem 1.6rem;
-            font-size: 1rem;
-            font-weight: 800;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: transform 0.15s, box-shadow 0.2s;
-        }
-
-        .btn-copy:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px var(--primary-glow);
-        }
-
-        .version-badge {
-            margin-top: 1.2rem;
-            font-size: 0.95rem;
-            color: var(--accent);
-            font-weight: 600;
-        }
-
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 4.5rem 2rem;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 2.4rem;
-            font-weight: 800;
-            margin-bottom: 0.6rem;
-        }
-
-        .section-subtitle {
-            text-align: center;
-            color: var(--text-muted);
-            margin-bottom: 3rem;
-            font-size: 1.05rem;
-        }
-
-        .boxpvp-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-            gap: 2rem;
-        }
-
-        .feature-card {
-            background: linear-gradient(180deg, #161f33 0%, var(--bg-card) 100%);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 20px;
-            padding: 2.2rem;
-            transition: transform 0.25s, border-color 0.25s;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-6px);
-            border-color: var(--primary);
-        }
-
-        .feature-icon-box {
-            width: 60px;
-            height: 60px;
-            background: rgba(34, 197, 94, 0.12);
-            border: 1px solid rgba(34, 197, 94, 0.3);
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.8rem;
-            margin-bottom: 1.4rem;
-        }
-
-        .feature-card h3 {
-            font-size: 1.35rem;
-            margin-bottom: 0.7rem;
-            color: #fff;
-        }
-
-        .feature-card p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-        }
-
-        .topup-wrapper {
-            background: linear-gradient(145deg, #131c31, #0d1322);
-            border: 2px solid rgba(245, 158, 11, 0.35);
-            border-radius: 24px;
-            padding: 3rem;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-            max-width: 820px;
-            margin: 0 auto;
-        }
-
-        .player-setup {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 1.2rem;
-            margin-bottom: 2.5rem;
-            flex-wrap: wrap;
-        }
-
-        .skin-preview {
-            width: 58px;
-            height: 58px;
-            border-radius: 12px;
-            border: 2px solid var(--gold);
-            background-color: #1e293b;
-            object-fit: cover;
-        }
-
-        .nick-field {
-            flex: 1;
-            min-width: 240px;
-            max-width: 340px;
-        }
-
-        .nick-field label {
-            display: block;
-            font-size: 0.85rem;
-            color: var(--gold);
-            font-weight: 700;
-            margin-bottom: 0.4rem;
-            text-transform: uppercase;
-        }
-
-        .nick-field input {
-            width: 100%;
-            padding: 0.85rem 1.2rem;
-            border-radius: 12px;
-            border: 2px solid #334155;
-            background: #090d16;
-            color: #fff;
-            font-size: 1.1rem;
-            font-weight: 700;
-            outline: none;
-            transition: border-color 0.2s;
-        }
-
-        .nick-field input:focus {
-            border-color: var(--gold);
-        }
-
-        .slider-section {
-            margin-bottom: 2.2rem;
-        }
-
-        .slider-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            margin-bottom: 1.2rem;
-        }
-
-        .slider-label {
-            font-weight: 700;
-            color: var(--text-muted);
-            font-size: 1.05rem;
-        }
-
-        .amount-display {
-            font-size: 2.8rem;
-            font-weight: 900;
-            color: var(--gold);
-            line-height: 1;
-        }
-
-        input[type="range"] {
-            -webkit-appearance: none;
-            width: 100%;
-            height: 14px;
-            border-radius: 10px;
-            background: #1e293b;
-            outline: none;
-            border: 1px solid #334155;
-            cursor: pointer;
-        }
-
-        input[type="range"]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            background: var(--gold);
-            cursor: pointer;
-            box-shadow: 0 0 18px var(--gold-glow);
-            border: 3px solid #fff;
-            transition: transform 0.15s;
-        }
-
-        input[type="range"]::-webkit-slider-thumb:hover {
-            transform: scale(1.15);
-        }
-
-        .slider-ticks {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 0.7rem;
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            font-weight: 700;
-        }
-
-        .wallet-box {
-            background: rgba(34, 197, 94, 0.08);
-            border: 1px solid rgba(34, 197, 94, 0.25);
-            border-radius: 16px;
-            padding: 1.4rem 1.8rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 1rem;
-            margin-bottom: 2rem;
-        }
-
-        .wallet-info {
+document.getElementById('asld').oninput = (e) => {
+  const v = e.target.value;
